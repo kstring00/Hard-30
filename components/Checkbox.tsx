@@ -44,7 +44,10 @@ export default function Checkbox({ checked, onToggle, size = 28, disabled, label
   const { data } = useApp();
   const justChecked = useRef(false);
 
-  const handle = useCallback(() => {
+  const handle = useCallback((e: React.MouseEvent) => {
+    // Rows often wrap this checkbox with their own click handler that
+    // calls the same toggle — stop the bubble so it doesn't fire twice.
+    e.stopPropagation();
     if (disabled) return;
     justChecked.current = !checked;
     if (!checked && data.settings.soundOn) playPop();

@@ -20,10 +20,10 @@ export default function HabitChecklist({ date }: { date: string }) {
         const checked = !!record?.habits[key];
         return (
           <li key={key}>
-            <button
-              type="button"
+            {/* div, not button: Checkbox is a button and buttons can't nest */}
+            <div
               onClick={() => toggleHabit(date, key)}
-              className="w-full flex items-center gap-3 px-2 py-2.5 rounded-xl active:bg-line/40 transition-colors text-left"
+              className="w-full flex items-center gap-3 px-2 py-2.5 rounded-xl active:bg-line/40 transition-colors text-left cursor-pointer"
             >
               <Checkbox
                 checked={checked}
@@ -40,7 +40,7 @@ export default function HabitChecklist({ date }: { date: string }) {
                   <span className="ml-1 text-xs text-accent font-bold">📸 weekly</span>
                 )}
               </span>
-            </button>
+            </div>
           </li>
         );
       })}
