@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
+/* Dark mode is class-based: ThemeApplier puts .dark on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Paper habit-tracker palette.
+ * Light: warm cream background, near-black ink, terracotta accent.
+ * Dark: warm charcoal with the same accent family.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6f1e5;
+  --card: #fffdf6;
+  --ink: #292420;
+  --muted: #8b8172;
+  --line: #e3dac5;
+  --accent: #c2410c;
+  --accent-soft: #fbe9dd;
+  --good: #4d7c0f;
+  --good-soft: #eef4dd;
+  --bad: #dc2626;
+  --bad-soft: #fbe3e3;
+  /* Chart line shades validated per mode against the card surface. */
+  --chart-line: #c2410c;
+}
+
+.dark {
+  --paper: #191611;
+  --card: #211d16;
+  --ink: #ece5d6;
+  --muted: #9a8f7c;
+  --line: #3a3427;
+  --accent: #f97432;
+  --accent-soft: #3a2417;
+  --good: #a3c96a;
+  --good-soft: #2a3319;
+  --bad: #f87171;
+  --bad-soft: #3d1f1f;
+  --chart-line: #e8622a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Checkmark draw-in for the custom checkbox. */
+@keyframes check-draw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes check-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.check-anim path {
+  stroke-dasharray: 24;
+  animation: check-draw 0.25s ease-out forwards;
+}
+
+.check-anim {
+  animation: check-pop 0.3s ease-out;
+}
+
+/* Subtle card lift used across the app. */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
 }
