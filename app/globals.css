@@ -20,6 +20,8 @@
   --good-soft: #eef4dd;
   --bad: #dc2626;
   --bad-soft: #fbe3e3;
+  /* Chart line shades validated per mode against the card surface. */
+  --chart-line: #c2410c;
 }
 
 .dark {
@@ -34,6 +36,7 @@
   --good-soft: #2a3319;
   --bad: #f87171;
   --bad-soft: #3d1f1f;
+  --chart-line: #e8622a;
 }
 
 @theme inline {

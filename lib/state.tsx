@@ -58,9 +58,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const loaded = useRef(false);
 
-  // Load once on the client.
+  // Load once on the client. localStorage is an external store that only
+  // exists after mount, so this one-time hydration setState is intentional.
   useEffect(() => {
     const stored = storage.load();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (stored) setData(stored);
     loaded.current = true;
     setReady(true);
